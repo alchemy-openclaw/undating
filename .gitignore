@@ -1,0 +1,21 @@
+# old greenlight build artifacts
+node_modules/
+dist/
+
+# backend
+backend/__pycache__/
+backend/*.pyc
+backend/venv/
+backend/*.db
+backend/.env
+
+# mobile
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/*.log
+
+# misc
+.DS_Store
+*.tmp

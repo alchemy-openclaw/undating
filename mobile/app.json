@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Undating",
+    "slug": "undating",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "undating",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0f0f0f"
+    },
+    "ios": {
+      "bundleIdentifier": "co.undating.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Undating uses your location to find people nearby who are available for an undate.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Undating can notify you of nearby undate opportunities even when the app is in the background."
+      }
+    },
+    "android": {
+      "package": "co.undating.app",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-location",
+      [
+        "expo-notifications",
+        { "color": "#e91e63" }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}
