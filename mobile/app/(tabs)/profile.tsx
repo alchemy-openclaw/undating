@@ -6,12 +6,12 @@ import {
   TouchableOpacity,
   StyleSheet,
   ActivityIndicator,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { colors, typography, spacing, radius } from '../../src/theme';
 import { api } from '../../src/api';
+import { showAlert } from '../../src/alert';
 import { stopLocationTracking } from '../../src/location';
 import type { User } from '../../src/types';
 
@@ -53,16 +53,16 @@ export default function ProfileScreen() {
         age: age ? parseInt(age, 10) : undefined,
         gender: gender.trim() || undefined,
       });
-      Alert.alert('saved', 'your profile has been updated');
+      showAlert('saved', 'your profile has been updated');
     } catch (e: any) {
-      Alert.alert('error', e.message);
+      showAlert('error', e.message);
     } finally {
       setSaving(false);
     }
   };
 
   const handleLogout = async () => {
-    Alert.alert('log out?', '', [
+    showAlert('log out?', '', [
       { text: 'cancel', style: 'cancel' },
       {
         text: 'log out',

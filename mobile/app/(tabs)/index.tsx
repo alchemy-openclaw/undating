@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   StyleSheet,
   RefreshControl,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, typography, spacing, radius } from '../../src/theme';
 import { api } from '../../src/api';
+import { showAlert } from '../../src/alert';
 import { startLocationTracking } from '../../src/location';
 import type { NearbyUser } from '../../src/types';
 
@@ -50,7 +50,7 @@ export default function DiscoverScreen() {
   };
 
   const requestUndate = (user: NearbyUser) => {
-    Alert.alert(
+    showAlert(
       'request undate?',
       `send an undate request to ${user.display_name}?`,
       [
@@ -60,9 +60,9 @@ export default function DiscoverScreen() {
           onPress: async () => {
             try {
               await api.createUndate(user.id);
-              Alert.alert('sent!', 'we will notify you when they respond.');
+              showAlert('sent!', 'we will notify you when they respond.');
             } catch (e: any) {
-              Alert.alert('failed', e.message || 'could not send request');
+              showAlert('failed', e.message || 'could not send request');
             }
           },
         },
@@ -119,7 +119,7 @@ export default function DiscoverScreen() {
             <Text style={styles.emptyText}>
               {available
                 ? 'no one nearby right now.\nhead to a bar or event and check back.'
-                : "you're hidden.\ntoggle available to be seen."
+                : 'you are hidden.\ntoggle available to be seen.'}
             </Text>
           </View>
         }

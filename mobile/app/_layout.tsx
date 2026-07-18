@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { colors } from '../src/theme';
 import { registerForPushNotifications } from '../src/notifications';
 import { startLocationTracking } from '../src/location';
@@ -13,7 +13,15 @@ export default function RootLayout() {
 
   return (
     <>
-      <StatusBar style="light" />
+      {Platform.OS !== 'web' && (
+        // expo-status-bar doesn't work on web
+        <React.Suspense fallback={null}>
+          {(() => {
+            const { StatusBar } = require('expo-status-bar');
+            return <StatusBar style="light" />;
+          })()}
+        </React.Suspense>
+      )}
       <Stack
         screenOptions={{
           headerShown: false,

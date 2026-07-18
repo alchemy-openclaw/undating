@@ -5,13 +5,13 @@ import {
   TouchableOpacity,
   StyleSheet,
   TextInput,
-  Alert,
   ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router } from 'expo-router';
 import { colors, typography, spacing, radius } from '../../src/theme';
 import { api } from '../../src/api';
+import { showAlert } from '../../src/alert';
 
 export default function FeedbackScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,17 +23,17 @@ export default function FeedbackScreen() {
 
   const handleSubmit = async () => {
     if (rating === 0) {
-      Alert.alert('select a rating', 'please rate your experience 1-5 stars');
+      showAlert('select a rating', 'please rate your experience 1-5 stars');
       return;
     }
     setSubmitting(true);
     try {
       await api.submitFeedback(undateId, rating, leftGracefully, comment.trim() || undefined);
-      Alert.alert('thanks!', 'your feedback has been submitted', [
+      showAlert('thanks!', 'your feedback has been submitted', [
         { text: 'ok', onPress: () => router.replace('/(tabs)') },
       ]);
     } catch (e: any) {
-      Alert.alert('error', e.message);
+      showAlert('error', e.message);
     } finally {
       setSubmitting(false);
     }

@@ -1,7 +1,7 @@
 // API client for Undating backend
 
-import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
+import * as SecureStore from './storage';
 import type { User, NearbyUser, Undate, Message, Feedback, VerifyResponse } from './types';
 
 // Change this to your backend URL (ngrok, lan IP, or production)
@@ -10,15 +10,15 @@ const API_BASE = 'http://localhost:8000/api';
 const TOKEN_KEY = 'undating_session_token';
 
 async function getToken(): Promise<string | null> {
-  return await SecureStore.getItemAsync(TOKEN_KEY);
+  return await SecureStore.getItem(TOKEN_KEY);
 }
 
 async function setToken(token: string): Promise<void> {
-  await SecureStore.setItemAsync(TOKEN_KEY, token);
+  await SecureStore.setItem(TOKEN_KEY, token);
 }
 
 async function clearToken(): Promise<void> {
-  await SecureStore.deleteItemAsync(TOKEN_KEY);
+  await SecureStore.deleteItem(TOKEN_KEY);
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {

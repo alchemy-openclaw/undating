@@ -6,12 +6,12 @@ import {
   TouchableOpacity,
   StyleSheet,
   RefreshControl,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { colors, typography, spacing, radius } from '../../src/theme';
 import { api } from '../../src/api';
+import { showAlert } from '../../src/alert';
 import type { Undate, User } from '../../src/types';
 
 function timeRemaining(expiresAt: string | null): string | null {
@@ -49,7 +49,7 @@ export default function UndatesScreen() {
 
   const handleAction = (undate: Undate, action: 'accept' | 'decline' | 'end') => {
     const label = action === 'accept' ? 'accept' : action === 'decline' ? 'decline' : 'end';
-    Alert.alert(
+    showAlert(
       `${label} undate?`,
       action === 'end' ? 'this will end the undate. you can still chat afterwards.' : undefined,
       [
@@ -61,7 +61,7 @@ export default function UndatesScreen() {
               await api.undateAction(undate.id, action);
               loadUndates();
             } catch (e: any) {
-              Alert.alert('failed', e.message);
+              showAlert('failed', e.message);
             }
           },
         },

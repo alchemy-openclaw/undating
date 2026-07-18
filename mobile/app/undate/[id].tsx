@@ -8,12 +8,12 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router } from 'expo-router';
 import { colors, typography, spacing, radius } from '../../src/theme';
 import { api, undateWsUrl } from '../../src/api';
+import { showAlert } from '../../src/alert';
 import type { Message, Undate, User } from '../../src/types';
 
 export default function UndateChatScreen() {
@@ -71,13 +71,13 @@ export default function UndateChatScreen() {
       const msg = await api.sendMessage(undateId, body);
       setMessages((prev) => [...prev, msg]);
     } catch (e: any) {
-      Alert.alert('failed to send', e.message);
+      showAlert('failed to send', e.message);
       setInput(body); // restore on failure
     }
   };
 
   const handleEndUndate = () => {
-    Alert.alert('end undate?', 'this will end the undate. you can still chat afterwards.', [
+    showAlert('end undate?', 'this will end the undate. you can still chat afterwards.', [
       { text: 'cancel', style: 'cancel' },
       {
         text: 'end',
@@ -86,7 +86,7 @@ export default function UndateChatScreen() {
             await api.undateAction(undateId, 'end');
             loadMessages();
           } catch (e: any) {
-            Alert.alert('failed', e.message);
+            showAlert('failed', e.message);
           }
         },
       },
